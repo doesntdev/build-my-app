@@ -7,6 +7,16 @@ adding another vendor, unless a verified requirement or existing investment
 makes another choice better. Security and recovery requirements can justify a
 different starting point even at low traffic; small does not mean low risk.
 
+## New app defaults
+
+Take the [free launch decision](free-launch.md) before enabling any service.
+Static: HTML/CSS first. Interactive: TypeScript, Vite + React, same-origin `/api/*`
+on one Worker, project-local Wrangler. Persistent relational state: D1 migrations
+and bound SQL; no default ORM. Use [auth recipes](authentication.md) and
+[frontend guidance](frontend.md). Preserve a compatible existing project.
+Runtime fit alone never establishes free-tier fit: R2 is metered and a sleeping
+Railway service is not guaranteed always-on compute.
+
 ## Start with Cloudflare, provision only what is used
 
 | Capability | Minimum recommendation | Evidence to check |

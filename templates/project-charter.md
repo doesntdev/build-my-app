@@ -8,7 +8,7 @@ local state and link safe references here rather than exposing secrets.
 - Spec path, current revision and accepted first slice/requirement IDs:
 - Selected issue tracker/project and canonical work-item links:
 - Existing repo/runtime and authoritative checkout:
-- Work branch convention/base; persistent dev, staging and main mapping:
+- Delivery mode, local work.md or existing tracker, work base and applicable branch mapping:
 - Team/solo review mode, eligible reviewers/CODEOWNERS and actual review requirements:
 - Local-only, staging or production authority and release owner:
 - Routine agent authority: repositories, paths, environments and allowed operations:

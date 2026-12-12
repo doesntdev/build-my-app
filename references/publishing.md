@@ -2,11 +2,17 @@
 
 ## Before provisioning
 
-Follow [SDLC](sdlc.md): link the current `spec.md` revision/requirements and selected
-tracker work items; integrate reviewed work into dev, then use reviewed dev ->
-staging and staging -> main promotion PRs. Every PR needs current qualified review.
-Establish missing branch/environment bindings within authority before promotion;
-this document does not authorize a direct-to-main shortcut or new hosted CI.
+Start with the [free launch decision](free-launch.md). Record each cost and
+scope independently. No plan change or provisioning for an unverified budget.
+Link `spec.md`, acceptance and tracker work items to the exact release candidate.
+
+- **New solo lane:** [review and integrate locally](solo-delivery.md). Verify
+  the resulting main checkout; rehearse risky or destructive changes in isolation.
+  No hosted environment or remote repo solely for process. A public hobby app
+  can use `workers.dev` if its access model fits; verify the actual HTTPS route.
+- **Team/governed:** follow [SDLC](sdlc.md). Work enters dev, then reviewed
+  dev -> staging and staging -> main promotion PRs. Every PR needs current qualified review.
+  Preserve existing controls. Staging/promotion steps below apply when selected or required.
 
 Reconcile the accepted ideation and selected stack first; a new AI/data/usage
 assumption reopens its feasibility review. Confirm needed accounts, repository
@@ -23,12 +29,12 @@ first, or get explicit approval for additional vendors. No hidden sixth SaaS.
 ## Dependency-ordered bootstrap
 
 1. **Source/work:** approved repository visibility, canonical selected-tracker
-   work items and spec revision, reviewer mode, persistent dev/staging/main mapping,
+   work items and spec revision, reviewer mode, applicable branch mapping,
    applicable checks/reviews and actual destination controls. Private is the
    default unless public source is requested; resolve conflicting existing branch
    or deployment policy explicitly rather than bypassing it.
 2. **Cloudflare minimum:** intended account, scoped deployment identity and
-   isolated staging/production Worker configuration. Add separate D1 databases
+   isolated Worker configuration per used environment. Add separate D1 databases
    and private R2 buckets only if needed. Inspect every effective binding, route,
    secret name and remote flag: separate Worker names alone do not isolate data.
 3. **Optional managed capabilities:** selected Workflows/Queues/Durable Objects
@@ -54,13 +60,16 @@ unused infrastructure, demand five MCP connections or invent a domain to publish
 
 Pin the source, lockfile, compatibility date/flags, build command and approved
 Wrangler/provider tool version. Build/test the actual Workers output and asset
-manifest locally, then deploy through the authorized staging/main lane after
-the applicable reviewed promotion merge. Run comprehensive acceptance on the
-resulting staging revision and freshly on main; a prior branch's checks aren't
+manifest locally. Use the applicable reviewed integration or promotion lane.
+From a clean app root run the [preflight](free-launch.md) on the resulting
+revision before deploy, or record equivalent checks for other stacks. Confirm
+that account, target, plan and consent still match. An offline pass is not a live check.
+For governed releases run comprehensive acceptance on the resulting staging
+revision and freshly on main; a prior branch's checks aren't
 post-merge proof. Read back the Worker version/deployment, routes/custom domains, asset and
 binding identity for the target environment. A successful upload is not acceptance.
 
-Stage the final candidate. If integration changes source/configuration, qualify
+Qualify the final candidate. If integration changes source/configuration, qualify
 the changed result before promotion. Record whether production reuses a qualified
 version or rebuilds from the same source; do not claim byte-identical promotion
 without evidence. Worker code rollback does not roll back D1 data, R2 objects,
@@ -87,7 +96,7 @@ publicly to bypass auth or manually deploy it to evade the branch lane.
 Use committed migrations and expand/contract compatibility. Apply expand changes
 before dependent code; delay drops until old code and backfills are retired.
 For D1, rehearse committed SQLite-compatible migrations against local D1 from
-empty/prior state, then an isolated remote staging database. Confirm effective
+empty/prior state, then an isolated staging database for governed or risky changes. Confirm effective
 environment/database identity before explicit remote mutations; verify the current
 recovery/Time Travel plan and restore procedure. For selected Postgres, use the
 needed direct/session migration connection and an isolated sanitized rehearsal

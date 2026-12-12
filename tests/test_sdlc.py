@@ -42,9 +42,14 @@ class SpecDrivenDeliveryTests(unittest.TestCase):
         self.assertIsNone(state["work_tracking"]["provider"])
         self.assertFalse(state["work_tracking"]["verified"])
         delivery = state["delivery"]
-        self.assertEqual((delivery["work_base"], delivery["integration_branch"],
-                          delivery["staging_branch"], delivery["production_branch"]),
-                         ("dev", "dev", "staging", "main"))
+        self.assertIsNone(delivery['mode'])
+        for field in ('work_base', 'integration_branch', 'staging_branch', 'production_branch'):
+            self.assertIsNone(delivery[field])
+        self.assertEqual(delivery['profiles']['team'], ['dev', 'staging', 'main'])
+        self.assertEqual(delivery['profiles']['solo'], ['main'])
+        self.assertEqual(state['budget']['monthly_ceiling_usd'], 0)
+        self.assertFalse(state['budget']['allow_overages'])
+        self.assertFalse(state['budget']['verified'])
         self.assertIsNone(delivery["review_mode"])
         self.assertEqual(delivery["reviewers"], [])
         self.assertEqual(delivery["cleanup_status"], "pending")
@@ -56,7 +61,7 @@ class SpecDrivenDeliveryTests(unittest.TestCase):
                 self.assertIn(contract, spec)
         self.assertIn("not a task backlog", spec)
 
-    def test_only_the_prescribed_pr_edges_are_documented(self):
+    def test_team_promotions_keep_the_prescribed_edges(self):
         guide = text("references/sdlc.md")
         rows = []
         for line in guide.splitlines():
@@ -122,7 +127,7 @@ class SpecDrivenDeliveryTests(unittest.TestCase):
         self.assertIn("legacy", guide)
         self.assertNotIn("This is a bootstrap exception", guide)
 
-    def test_onboarding_resolves_tracking_and_review_before_local_proof(self):
+    def test_team_onboarding_resolves_tracking_and_review_before_local_proof(self):
         guide = text("references/onboarding.md")
         before_local = guide.split("## Stage A", 1)[0]
         for contract in ("Select and verify the issue tracker/project", "Stage C",
@@ -143,7 +148,7 @@ class SpecDrivenDeliveryTests(unittest.TestCase):
 
     def test_state_upgrade_preserves_legacy_evidence_without_guessing_acceptance(self):
         state = json.loads(text("templates/onboarding-state.json"))
-        self.assertEqual(state["schema_version"], 3)
+        self.assertEqual(state["schema_version"], 4)
         self.assertIsNone(state["canonical_work_item"])
         guide = text("references/onboarding.md")
         for contract in ("legacy schema-1/2", "preserve provider evidence",

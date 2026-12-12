@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "project_label": null,
   "client": null,
   "stage": "ideation",
@@ -16,13 +16,24 @@
     "verified": false
   },
   "delivery": {
-    "work_base": "dev",
-    "integration_branch": "dev",
-    "staging_branch": "staging",
-    "production_branch": "main",
+    "work_base": null,
+    "integration_branch": null,
+    "staging_branch": null,
+    "production_branch": null,
     "review_mode": null,
     "reviewers": [],
-    "cleanup_status": "pending"
+    "cleanup_status": "pending",
+    "mode": null,
+    "profiles": {
+      "solo": [
+        "main"
+      ],
+      "team": [
+        "dev",
+        "staging",
+        "main"
+      ]
+    }
   },
   "ideation": {
     "status": "pending",
@@ -130,5 +141,14 @@
       "blocker": null,
       "next_action": "Inspect existing connection and confirm need."
     }
+  },
+  "budget": {
+    "monthly_ceiling_usd": 0,
+    "allow_overages": false,
+    "no_card": null,
+    "verified": false,
+    "decision": null,
+    "checked": null,
+    "evidence": null
   }
 }

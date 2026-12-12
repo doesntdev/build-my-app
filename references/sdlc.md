@@ -1,6 +1,11 @@
-# Spec-driven, reviewed SDLC
+# Spec-driven, reviewed SDLC · team and governed projects
 
-This is the application delivery policy taught by the skill. It is an agent
+For a new solo app without established policy, follow [solo delivery](solo-delivery.md)
+instead. Never switch modes because of a failed connection. “Solo review” below
+means a sole maintainer using this governed lane, not a shortcut around native rules.
+The [free launch policy](free-launch.md) applies to both lanes.
+
+This is the governed application delivery policy. It is an agent
 instruction, not a new hosted CI system or permission to change repository rules.
 Preserve actual destination controls and user authority. A conflict with this
 policy needs an explicit resolution, never a quiet bypass.

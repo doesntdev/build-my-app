@@ -10,8 +10,7 @@ that work with an approved package manager and verified commands.
 
 ## Stage 0 — agreed idea and stack
 
-Run [ideation](ideation.md) first; reuse its answers instead of duplicating the
-interview here. Confirm outcome, workload, technical/scaling/security constraints,
+For new ideas, use [ideation](ideation.md). For setup or resume, reuse decisions. Confirm outcome, workload, technical/scaling/security constraints,
 complexity, integrations, development/support burden, cost assumptions and material
 risks/trade-offs in the application's evolving root `spec.md`. Capture a
 build/prove-first/reshape/defer recommendation for the affected requirements.
@@ -19,16 +18,19 @@ Use [stack selection](stack-selection.md)
 to record services needed now, exclusions and upgrade triggers. Do not begin five
 OAuth flows before discovering whether the project needs those services.
 
-Then ask only remaining setup questions: existing repo or new folder, selected
-runtime, local-only or publish, account/organization and release owner, source
-visibility, budget authorization, and domain/email only when actually needed.
-An owned custom domain is not necessary for a local app or every Workers preview.
+Ask only about constraints that affect the next decision. Default to a private
+repo if source hosting is requested, loopback ports, captured mail, non-production
+data, one deployable and [no billable overages](free-launch.md). Defer account,
+domain and provider setup until needed. A public app is not public source consent.
 
-Choose low-risk defaults visibly: private repo, loopback local ports, capture mail,
-non-production data, modular monolith. Do not invent account IDs or a budget.
+## Before local proof — decide once
 
-## Before local proof — tracker, reviews and branches
+**New solo project, no established rules:** use [solo delivery](solo-delivery.md).
+Use the selected tracker if present, otherwise a versioned local `work.md` is the
+tracker. No external login. Branch from local main and go to Stage A.
+On resume preserve the existing tracker, branch policy, permissions and mode.
 
+**Teams and governed projects only:** the following setup applies to this lane.
 Select and verify the issue tracker/project; prefer the existing choice. Follow
 [SDLC](sdlc.md) to derive real work items from the accepted spec slice before
 implementation. If tracker login is missing, run Stage C for that connection now,
@@ -49,8 +51,8 @@ Use `--profile container` only when container dependencies are selected. Recomme
 current official installation steps only for missing prerequisites; installing
 software, starting a VM, or enabling services requires user scope/consent.
 Require a tracker-backed work item before implementation, including a local
-vertical slice or coding experiment. Use GitHub Issues or the user's selected
-real issue tracker and link accepted spec requirement IDs/revision. If tracking
+vertical slice or coding experiment. Link accepted requirement IDs and spec revision in the
+selected tracker (including the canonical solo ledger where applicable). If tracking
 is unavailable, continue ideation and read-only discovery while resolving access;
 do not invent an issue or substitute a temporary text backlog. App runtime tests
 can remain cloud-independent even when coordination uses a remote tracker.
@@ -64,7 +66,7 @@ config values or secret files. Include plugin/project/global sources to avoid
 duplicates. Reuse a matching official server rather than reauthenticating blindly.
 
 Show a table for selected/considered providers, using Cloudflare as the minimum
-runtime recommendation and GitHub or the chosen tracker for work. Neon, Railway,
+runtime recommendation when hosting fits, and only the selected tracker for work. Neon, Railway,
 Resend and a model API are conditional additions, not setup requirements.
 Each row has:
 needed now / deferred / not applicable; account scope; configured; connected;
@@ -113,10 +115,13 @@ Account/resource labels may still be sensitive: keep this record local by defaul
 For legacy schema-1/2 records, preserve provider evidence, accepted product
 decisions, AI findings, old `canonical_issue` links and any `temporary_intake`
 content. Reconcile requirements into root `spec.md` and deduplicate unfinished
-items into the selected tracker before new implementation. Set the schema-3 spec,
+items into the selected tracker before new implementation. For schema-3 records preserve existing tracking, approvals and promotion policy.
+Back up before upgrading. Set the schema-4 spec,
 tracker and delivery fields only from observed facts; missing review mode/access
 is pending, not solo or verified by default. Reuse valid legacy evidence without
-resetting setup, losing saved work or inferring new authority.
+resetting setup, losing saved work or inferring new authority. Profile maps are
+recipes, not verified branches. Preserve approved budget decisions and recheck
+account limits; the template grants no spending or release authority.
 
 On resume, recheck the workspace, identity, target environment, config, current
 permissions, and recent remote changes. Reuse valid evidence; stale evidence does

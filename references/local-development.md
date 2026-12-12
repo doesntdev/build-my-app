@@ -1,5 +1,13 @@
 # Local-first development
 
+## Start from a working example
+
+Copy only the relevant starter into an empty application directory, never over an
+existing project. A [static announcement](../examples/static-site/README.md) needs
+only a browser locally. For shared state, run the [potluck board](../examples/worker-d1/README.md)
+with the supplied lockfile and local D1. Keep the skill itself immutable. Test the
+adapted workflow, not just the unchanged starter.
+
 ## Prerequisites and portability
 
 Use the chosen runtime/package manager and Git. Cloudflare uses Node plus a
@@ -131,5 +139,5 @@ an image tested only on ARM is not proof for an x86 deployment.
 
 Static checks → network-free unit tests → real selected runtime/storage integration
 (workerd/local D1/R2 or isolated Postgres/Podman) → production-shaped build/runtime
-smoke → browser/API acceptance → changed-provider integration → staging → production.
+smoke → browser/API acceptance → changed-provider integration → required rehearsal/staging → authorized production.
 Run every relevant layer, label inapplicable ones with reasons, and preserve failures.

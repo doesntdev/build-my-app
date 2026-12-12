@@ -3,7 +3,7 @@
 Copy/adapt this to the application's root `spec.md` and update it throughout
 ideation with the user. Start as **Draft**. Record accepted requirements and
 explicit unknowns as decisions emerge; don't fill gaps with invented approval.
-This is the requirements source, **not a task backlog**. The selected issue
+This is the requirements source, **not a task backlog**. The local solo or selected issue
 tracker owns implementation status, claims, assignments, PRs and delivery progress.
 
 ## Outcome and users
@@ -56,8 +56,10 @@ including relevant negative/failure behavior and constraints.
 ## Verification and delivery
 
 - Requirement-level test strategy and representative end-to-end proofs:
-- Work branches from dev; reviewed work PRs to dev:
-- Reviewed dev -> staging -> main promotion PRs and stage-specific acceptance:
+- Delivery mode and existing rules; solo branch from main with recorded review, or
+  governed work PRs to dev and reviewed dev -> staging -> main promotions:
+- $0/month hosting, no overages unless explicitly changed; card constraint:
+- Per-feature hard stop / charges possible / blocked; first limit, fallback and evidence:
 - Team reviewer responsibility or recorded solo self-review; actual destination controls:
 - Rollout/recovery, production authority, cache and merged-worktree cleanup:
 

@@ -1,6 +1,6 @@
 # Grounded ideation and application feasibility
 
-Read this at the start of every invocation. Help the user discover whether the
+Use for discovery or changed assumptions only. Help the user discover whether the
 application can be built, scaled, secured, paid for and maintained under their
 actual constraints. AI is one possible concern, not the organizing principle.
 Be an opinionated engineering partner, not a passive feature recorder or a
@@ -21,8 +21,9 @@ outcomes, stable IDs such as `REQ-001`, acceptance, non-goals, feasibility/archi
 decisions, risks, costs, evidence and unresolved questions. Mark draft, accepted
 and deferred requirements honestly; preserve changed/retired IDs and decision context.
 
-Before implementation, follow [SDLC](sdlc.md) to derive work in GitHub Issues or
-another verified selected issue tracker from the accepted spec revision. The spec
+Before implementation, derive work from the accepted spec revision. For a new
+solo app without a selected tracker use [local work records](solo-delivery.md).
+Teams and governed projects follow [SDLC](sdlc.md) with their verified tracker. The spec
 is the requirements source, not a task backlog. An unresolved idea can produce a
 tracked feasibility experiment, not an implicitly approved feature. Keep execution
 status, ownership and PR progress in the tracker, with traceable requirement links.

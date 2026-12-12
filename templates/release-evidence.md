@@ -1,7 +1,9 @@
 # Release evidence
 
 - Spec revision/requirement IDs, selected tracker work items, PRs, owner and change class:
-- Work -> dev, dev -> staging and staging -> main source/target/merge identities:
+- Delivery mode; solo work -> main or governed work -> dev -> staging -> main identities:
+- Usage model, account/plan, other usage, source URLs/date, margins, cutoff, fallback:
+- Preflight result, artifact inventory, intended account/target and applicable consent:
 - Recorded current-head review for every work and promotion PR; named team reviewers or documented solo self-review:
 - Selected stack, required providers and justified exclusions:
 - Material feasibility/development risks rechecked against actual behavior, mitigations and accepted limitations:

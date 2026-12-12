@@ -58,8 +58,10 @@ class IdeationAndStackTests(unittest.TestCase):
     def test_ideation_is_loaded_before_connection_setup(self):
         text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
         self.assertLess(text.index("references/ideation.md"), text.index("references/onboarding.md"))
-        self.assertIn("On every invocation", text)
-        self.assertIn("before implementation or provider setup", text)
+        self.assertIn('references/solo-delivery.md', text)
+        self.assertIn('references/free-launch.md', text)
+        self.assertIn('references/authentication.md', text)
+        self.assertIn('references/frontend.md', text)
 
     def test_minimum_and_escalation_guides_are_distributed(self):
         manifest = json.loads((ROOT / "MANIFEST.json").read_text(encoding="utf-8"))
