@@ -1,116 +1,62 @@
 # Build My App
 
-**An agent skill that helps ground an idea, recommends the smallest suitable
-stack, and carries an agreed app through local development and release.**
+**Turn an idea into a working web app with your coding agent and free-tier infrastructure.**
 
-Start with Cloudflare. Add services when the workload warrants them.
+> Use build-my-app to help me build and launch my idea for free.
 
-Bring an idea and your coding agent. First explore feasibility, performance,
-scalability, security, complexity, dependencies, cost and the practical difficulty
-of building and maintaining it. The skill recommends Cloudflare Workers/Static
-Assets, D1 for relational state and private R2 for files **only as needed**. Neon,
-Railway, Resend and AI providers are options with explicit reasons, not required
-accounts. Existing supported stacks stay intact. Account consent, spending,
-publishing and production authority remain the user's decisions.
+Start locally. Launch on Cloudflare if the app fits. Add services only when you
+need them. If a feature could create a bill, see the trade-off and a free alternative
+before it is enabled. Your code, accounts and deployment stay yours.
 
-## What you get
+## What happens first?
 
-- A framework-neutral `SKILL.md` following the [Agent Skills standard](https://agentskills.io/specification).
-- Progressive onboarding: a useful local app before cloud setup becomes necessary.
-- General application feasibility review before scaffolding or logins: technical
-  constraints, scalability, security, complexity, integrations, correctness,
-  development/test effort, usability, cost and ongoing operations.
-- Feature-specific exploration and small proof experiments for the risks that
-  matter. AI economics is one conditional branch, not the whole interview.
-- Official MCP recipes and configuration generators for **Claude Code, Codex,
-  Cursor, and Hermes**, plus a generic-client adaptation procedure.
-- Local Workers/D1/R2 development without cloud credentials; rootless Podman and
-  local Postgres only for the selected container/database extension.
-- Spec-derived tracked work in GitHub Issues or another issue tracker; ownership,
-  reviewed work/promotions through dev -> staging -> main, cleanup, rollback,
-  incidents, and ongoing operations.
-- Portable Python helpers, templates, deterministic tests, and a package/privacy check.
-- A bounded, read-only upstream version check once per invocation; newer releases
-  are a notice, not permission to overwrite an installation.
+Ask for a potluck signup. Instead of sending you to five login pages, the agent
+asks what happens when two people claim the last dessert. It builds the agreed
+flow locally and checks that only one wins. It explains who can see nicknames and
+what happens if you lose the browser cookie. You decide whether to publish.
 
-This is **not** an app generator executable, a hosted service, an agent runtime,
-or a promise that every client supports every OAuth flow. Your agent reads the
-workflow and does the work through its own tools. No broker, author's account,
-private skill, or additional model API subscription is required by this package.
+| What you need | Where the skill starts |
+| --- | --- |
+| A public page | [Static invitation](examples/static-site/README.md), HTML/CSS and Workers Static Assets |
+| Shared data | [Runnable signup board](examples/worker-d1/README.md), TypeScript, React/Vite, one Worker, local Wrangler and D1 |
+| A new solo project | [Local Git and work records](references/solo-delivery.md), no hosted tracker or staging account needed |
+| An existing app or team | Preserve the working stack and real controls. [Governed delivery](references/sdlc.md) keeps tracked issues, reviewed PRs and promotions. |
+| A handoff | [Launch summary](templates/launch-summary.md) with verified result, first limit, update, recovery and shutdown instructions |
 
-“Local-first” describes the development workflow. Application-level offline sync
-is an explicit product requirement, not something this stack supplies for free.
-
-## Ideation, then a growth path
-
-The first interaction is a conversation, not a five-provider setup checklist.
-Ask a few consequential questions, follow the answers, explain material trade-offs,
-then agree a first slice. On resume, reuse prior decisions and revisit changes.
-
-Every meaningful feature gets the same review: what could prevent it working,
-what makes it difficult to develop/support, how that affects the user, and what
-small proof or alternative reduces the risk. Offline editing exposes conflict
-resolution; booking/payment exposes races and duplicate events; integrations
-expose real access, contract and rate-limit dependencies; large uploads expose
-transfer, security, retention and resource costs. The agent recommends what to
-build, prove first, reshape or defer rather than just collecting features.
-
-See [ideation](references/ideation.md) for the general process. A 100,000-word
-AI-generated book remains a worked example in the conditional
-[AI reference](references/ai-feasibility.md), not a special gate that other apps skip.
-
-A static site may need only Static Assets. A small stateful app may use Workers
-and D1; add private R2 for files. Queues/Workflows, Durable Objects, Workers AI,
-Neon or Railway are added for actual needs. There is no invented user-count
-threshold or mandatory migration away from Cloudflare. See
-[stack selection](references/stack-selection.md) for triggers and trade-offs.
-
-## Spec-driven, reviewed delivery
-
-Ideation continuously creates/updates the application's root `spec.md`: stable
-requirements, acceptance, decisions, risks and explicit unknowns. Before coding,
-derive bounded work items in GitHub Issues or the user's selected issue tracker.
-Link requirement IDs and spec revision; use the tracker for execution status and
-ownership, not the spec or a temporary parallel backlog.
-
-Work branches start from `dev` and enter it through reviewed PRs. Releases use
-reviewed `dev` -> `staging` -> `main` promotion PRs, with comprehensive acceptance
-on the actual resulting staging and main revisions. Every PR is reviewed before
-merge: request named eligible non-author developers in a team; in a genuinely
-solo project, record a substantive separate self-review. Native self-approval
-is not fabricated and actual independent/CODEOWNER requirements still apply.
-
-Clean inactive regenerable caches during work and retire incorporated disposable
-work branches/worktrees after merges. Verify exact absence and source/runtime
-preservation; retain persistent integration branches, active/unique work and user
-data. Unresolved cleanup is explicitly incomplete, never a hidden leftover.
-See [SDLC](references/sdlc.md), [the spec template](templates/spec.md) and
-[workspace hygiene](references/workspace-hygiene.md).
+**Free means $0/month hosting and no billable overages by default.** A hard stop
+can still interrupt the app. An allowance with metered overages is not a hard stop.
+Trials, a purchased domain, third-party APIs and your coding agent are not promised
+free. No-card is a separate requirement. See [free launch](references/free-launch.md)
+for pricing sources, quota calculations and what blocks a launch.
 
 ## Install
 
-[Source repository](https://github.com/doesntdev/build-my-app) ·
-[Releases](https://github.com/doesntdev/build-my-app/releases) ·
-[CI results](https://github.com/doesntdev/build-my-app/actions)
+This is an [Agent Skill](https://agentskills.io/specification), not a hosted service
+or a one-command app generator. Bring an agent with file and shell access. No
+broker or additional model subscription is bundled. The Python helpers use only
+the standard library (3.11+). The examples have their own prerequisites.
 
-```text
-git clone https://github.com/doesntdev/build-my-app.git
-cd build-my-app
+1. Download `build-my-app-0.3.2.zip` and its checksum from the
+   [stable release](https://github.com/doesntdev/build-my-app/releases/tag/v0.3.2).
+   Compare SHA-256, inspect the contents and extract. Keep the folder named
+   `build-my-app`. A checksum is not a substitute for trusting the source.
+2. From that folder, verify the package and preview installation. Replace the
+   destination below with your agent’s supported path, outside the source folder.
+3. Review the resolved path before using `--apply`. The installer verifies copied
+   bytes, is repeatable and refuses to overwrite a different installation.
+
+```sh
+python -B scripts/verify.py
+python -B scripts/stack.py install --destination ../my-app/.agents/skills/build-my-app
+python -B scripts/stack.py install --destination ../my-app/.agents/skills/build-my-app --apply
 ```
 
-Download/extract or clone a reviewed copy. Keep the directory name
-`build-my-app`. Use a release/commit you trust; do not run an unreviewed
-remote installer. From the extracted skill directory, with Python 3.11+:
+The default runtime includes examples, templates, scripts, references and notices,
+not the project’s `.github`, test suite or historical audit. Contributors can
+clone `https://github.com/doesntdev/build-my-app` and select `v0.3.2` for the
+corresponding full source. `main` may contain unreleased changes. To upgrade,
+back up customizations and compare a separate installation; never overlay blindly.
 
-```text
-python scripts/verify.py
-python -m unittest discover -s tests -v
-python scripts/stack.py install --destination ../my-app/.agents/skills/build-my-app
-python scripts/stack.py install --destination ../my-app/.agents/skills/build-my-app --apply
-```
-
-The first install command is a dry run. The second copies the manifest-listed
-files, verifies their hashes, and refuses to overwrite a differing installation.
 Choose the destination for **your** client:
 
 | Client | Typical project installation |
@@ -127,32 +73,36 @@ Confirm the active profile and target path rather than assuming a global home.
 Reload skills/start a new agent session and verify the skill appears. Copying a
 folder does not register MCPs or grant access to any service.
 
-## Start with one prompt
+## Try it without connecting a cloud account
 
-> Use build-my-app to build my app. First inspect this workspace and
-> explore the idea with me. Challenge feasibility, scalability, security,
-> complexity, integration, development and cost assumptions for every major feature.
-> Surface problems early and propose practical alternatives or proofs. Recommend the minimum
-> Cloudflare-first stack and build spec.md with me as we ideate. Derive tracked
-> work in the selected issue tracker, branch from dev, review every PR and promote
-> through staging to main. Clean caches and merged worktrees. Connect only needed
-> services; ask before spending or publishing.
+Open `examples/static-site/public/index.html`, or copy `examples/worker-d1/` into
+a separate empty app folder, including `.gitignore`. From that copy, with a
+supported Node LTS and npm:
 
-For an existing app:
+```sh
+npm ci --ignore-scripts
+npm run dev
+```
 
-> Adopt build-my-app in this repository. Preserve the framework and
-> current work. Reconcile the idea, workload and cost assumptions; preserve the
-> supported stack. Audit gaps and ship one agreed slice without unused providers.
+Open the loopback link in two browser profiles, choose nicknames and both try
+“Bring” for apple pie. See the [example guide](examples/worker-d1/README.md) for
+the repeatable Chrome check and deployment boundaries. Local-first development
+does not provide application-level offline sync.
 
-For just setup:
+## When you’re ready to ship
 
-> Use build-my-app to connect my provider MCPs in this agent. Discover
-> what already exists, back up config, and verify each with a read-only call.
+The agent reuses decisions from [ideation](references/ideation.md) and `spec.md`.
+It checks actual usage and targets, asks before publication, and verifies the
+user flow on the real URL. A merge, successful upload or green dashboard alone
+is not a launch. On the default stack a `workers.dev` link can fit a noncritical
+hobby project. For business-critical use, review domain, support and availability.
 
-For a resume:
-
-> Resume build-my-app from spec.md, the onboarding record and selected tracker
-> work item. Recheck ownership, reviews and next promotion; don't repeat completed setup.
+Run `python -B scripts/estimate.py templates/usage.json` to see an intentional
+**hold** (exit 1): D1 runs out before Worker requests do. The [guide](references/free-launch.md)
+shows how to replace assumptions with project evidence and run `preflight.py`.
+Both operate offline, never log in and cannot authorize a deployment. See the
+[stack guide](references/stack-selection.md) for optional R2, Neon, Railway,
+Resend, containers and AI. Setup and resume are scoped; no need to re-interview.
 
 ## Helpers
 
@@ -167,8 +117,8 @@ python scripts/stack.py mcp-config --client cursor --providers railway --railway
 python scripts/stack.py mcp-config --client hermes --providers neon
 ```
 
-`check-updates` compares the loaded skill's version with its canonical upstream
-main metadata. It does not use the application's Git remote or modify files.
+`check-updates` compares the loaded skill's version with its latest stable
+GitHub release. It does not use the application's Git remote or modify files.
 Newer versions trigger a brief notice; offline/invalid checks remain unverified
 without blocking work. Applying an update still requires approval and preservation
 of customizations. See [update behavior](references/updates.md), including why
@@ -196,33 +146,15 @@ reviewing and merging the selected entries. See [client setup](references/mcp-cl
   deployment is also a separate approval from pushing source.
 - Framework support is procedural, not a tested matrix of every web framework.
   Client config tests are not proof of live OAuth in every client/OS combination.
-- No automatic update application, background service, telemetry or subscription
+- No automatic update application, background service or subscription
   is bundled. The startup check reads only bounded public version metadata.
 
-## Releases and contributions
+## Source and verification
 
-The public source is [doesntdev/build-my-app](https://github.com/doesntdev/build-my-app).
-This is a standalone, MIT-licensed package; its runtime does not depend on the
-maintainer's accounts or infrastructure. The version check reads this skill's
-canonical public repository metadata, not a private update service. Forks can use
-their own source/release process and deliberately review changing the pinned
-upstream constant/tests. The checker never downloads or installs executable code.
+[Source](https://github.com/doesntdev/build-my-app) · [Release history](https://github.com/doesntdev/build-my-app/releases)
+· [Validation and limitations](https://github.com/doesntdev/build-my-app/blob/v0.3.2/VALIDATION.md)
+· [Contributing](https://github.com/doesntdev/build-my-app/blob/v0.3.2/CONTRIBUTING.md)
 
-The pre-existing package CI configuration is retained; this update is verified
-locally, not a claim of a new hosted run. Application delivery follows the selected
-repository's policy; hosted CI is not a prerequisite for the Cloudflare minimum.
-See [the historical audit](PUBLICATION-AUDIT.md) and [contributing](CONTRIBUTING.md)
-for package checks and known limits.
-
-## Validation
-
-See [the validation record](VALIDATION.md) for executed checks and explicit gaps.
-The historical 0.1.1 [hosted validation suite](https://github.com/doesntdev/build-my-app/actions/runs/35139096695)
-passed 58 tests on Linux, macOS and Windows with Python 3.11 and 3.14.
-A real isolated Podman/Postgres smoke test also passed locally on Linux.
-Live provider OAuth and cloud deployment are not certified by those tests.
-
-## License
-
-[MIT](LICENSE). [Attribution](NOTICE.md). Provider names identify integrations;
-this project is not endorsed by or affiliated with those providers.
+The skill has no private runtime dependency. Live OAuth and deployment depend on
+your own client, account and authorization. [MIT](LICENSE) · [Attribution](NOTICE.md)
+· [Security](SECURITY.md). Provider names identify integrations, not endorsements.

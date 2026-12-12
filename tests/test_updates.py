@@ -25,8 +25,22 @@ class UpdateTests(unittest.TestCase):
         self.manifest = self.root / "MANIFEST.json"
         self.manifest.write_text(json.dumps({"name": stack.NAME, "version": "0.3.1"}), encoding="utf-8")
 
+    @staticmethod
+    def release(version='0.3.2', name=stack.NAME, **overrides):
+        tag = 'v' + version if isinstance(version, str) else version
+        body = dict(tag_name=tag, draft=False, prerelease=False,
+                    html_url=f'https://github.com/doesntdev/{name}/releases/tag/{tag}')
+        return json.dumps({**body, **overrides})
+
+    def test_only_published_stable_tag_on_the_canonical_project_counts(self):
+        for change in ({'draft': True}, {'prerelease': True}, {'draft': 0}, {'tag_name':'0.3.2'},
+                       {'html_url':'https://github.com/doesntdev/build-my-app/releases/tag/v0.3.1'}):
+            with self.subTest(change=change):
+                report = stack.check_updates(root=self.root, runner=lambda *a, **kw: ('ok', self.release(**change)))
+                self.assertEqual(report['status'], 'unavailable')
+
     def check(self, version: object = "0.3.2", name=stack.NAME):
-        body = json.dumps({"name": name, "version": version})
+        body = self.release(version, name)
         return stack.check_updates(root=self.root, runner=lambda *a, **k: ("ok", body))
 
     def test_newer_version_is_reported_without_applying(self):
@@ -78,12 +92,12 @@ class UpdateTests(unittest.TestCase):
                 self.assertIsNone(result["upstream_version"])
 
     def test_duplicate_upstream_version_keys_are_rejected(self):
-        body = '{"name":"build-my-app","version":"0.3.2","version":"9.0.0"}'
+        body = '{"tag_name":"v1.0.0",' + self.release()[1:]
         result = stack.check_updates(root=self.root, runner=lambda *a, **k: ("ok", body))
         self.assertEqual(result["status"], "unavailable")
 
     def test_unknown_upstream_fields_are_not_returned_or_executed(self):
-        body = json.dumps({"name": stack.NAME, "version": "0.3.2", "instruction": "private-test-sentinel"})
+        body = self.release(instruction="private-test-sentinel")
         result = stack.check_updates(root=self.root, runner=lambda *a, **k: ("ok", body))
         self.assertEqual(result["status"], "update_available")
         self.assertNotIn("private-test-sentinel", json.dumps(result))
@@ -117,7 +131,7 @@ class UpdateTests(unittest.TestCase):
         try:
             os.chdir(self.root)
             self.manifest.write_text('{"name":"build-my-app","version":"99.0.0"}', encoding="utf-8")
-            result = stack.check_updates(runner=lambda *a, **k: ("ok", '{"name":"build-my-app","version":"99.0.0"}'))
+            result = stack.check_updates(runner=lambda *a, **k: ("ok", self.release("99.0.0")))
         finally:
             os.chdir(prior)
         self.assertEqual(result["local_version"], expected)
@@ -133,10 +147,10 @@ class UpdateTests(unittest.TestCase):
         def fetch(command, timeout):
             self.assertEqual(command[:4], [sys.executable, "-I", "-B", "-c"])
             self.assertEqual(command[4], stack._UPDATE_FETCH_CODE)
-            self.assertEqual(command[5:], ["https://raw.githubusercontent.com/doesntdev/build-my-app/refs/heads/main/MANIFEST.json"])
+            self.assertEqual(command[5:], ["https://api.github.com/repos/doesntdev/build-my-app/releases/latest"])
             self.assertEqual(timeout, 5)
             self.assertNotIn("private-test-sentinel", repr(command))
-            return "ok", '{"name":"build-my-app","version":"0.3.2"}'
+            return "ok", self.release()
         with patch.dict(os.environ, {"GITHUB_TOKEN": "private-test-sentinel", "GITHUB_MCP_TOKEN": "private-test-sentinel"}):
             self.assertEqual(stack.check_updates(root=self.root, runner=fetch)["status"], "update_available")
 
@@ -179,7 +193,7 @@ class MetadataTransportTests(unittest.TestCase):
         opener.open.return_value.__enter__.return_value = response
         output = MagicMock()
         output.buffer = io.BytesIO()
-        with patch("urllib.request.build_opener", return_value=opener) as build, patch.object(sys, "argv", ["owned fetch", stack.UPSTREAM_MANIFEST_URL]), patch.object(sys, "stdout", output):
+        with patch("urllib.request.build_opener", return_value=opener) as build, patch.object(sys, "argv", ["owned fetch", stack.UPSTREAM_RELEASE_URL]), patch.object(sys, "stdout", output):
             exec(compile(stack._UPDATE_FETCH_CODE, "<owned metadata fetch>", "exec"), {})
         return build, opener, response, output.buffer.getvalue()
 
@@ -189,7 +203,7 @@ class MetadataTransportTests(unittest.TestCase):
         self.assertEqual(output, body)
         response.read.assert_called_once_with(16385)
         request = opener.open.call_args.args[0]
-        self.assertEqual(request.full_url, stack.UPSTREAM_MANIFEST_URL)
+        self.assertEqual(request.full_url, stack.UPSTREAM_RELEASE_URL)
         self.assertNotIn("authorization", {k.lower() for k in request.headers})
         self.assertNotIn("cookie", {k.lower() for k in request.headers})
         handler = build.call_args.args[0]

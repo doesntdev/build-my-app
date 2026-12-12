@@ -270,8 +270,28 @@ class PackageTests(unittest.TestCase):
             self.assertEqual(first["status"], "installed")
             self.assertEqual(stack.install(target, apply=True)["status"], "unchanged")
             _, files = stack.package_files(ROOT)
+            runtime, installed = stack.package_files(target)
+            self.assertEqual(runtime['distribution'], 'runtime')
+            self.assertTrue({'LICENSE', 'NOTICE.md', 'examples/worker-d1/package-lock.json',
+                             'scripts/preflight.py', 'references/free-launch.md'}.issubset(installed))
+            self.assertFalse(any(k.startswith(('.github/', 'tests/')) for k in installed))
+            self.assertNotIn('PUBLICATION-AUDIT.md', installed)
+            for relative in installed.keys() - {'MANIFEST.json'}:
+                self.assertEqual(installed[relative].read_bytes(), files[relative].read_bytes())
+            self.assertEqual(first['files'], len(installed))
+            copy = Path(tmp) / 'copy' / stack.NAME
+            self.assertEqual(stack.install(copy, apply=True, root=target)['status'], 'installed')
+            self.assertEqual(stack.install(copy, apply=True)['status'], 'unchanged')
+
+    def test_full_install_preserves_all_source_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / stack.NAME
+            stack.install(target, apply=True, full=True)
+            _, files = stack.package_files(ROOT)
             for relative, source in files.items():
                 self.assertEqual((target / relative).read_bytes(), source.read_bytes())
+            with self.assertRaises(ValueError):
+                stack.install(target, apply=True)
 
     def test_existing_modified_install_refused(self):
         with tempfile.TemporaryDirectory() as tmp:

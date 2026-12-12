@@ -16,7 +16,7 @@ CLIENTS = ("codex", "claude-code", "cursor", "hermes")
 PROVIDER_NAMES = ("github", "neon", "railway", "cloudflare", "resend")
 DEFAULT_PROVIDERS = ("cloudflare",)
 PROFILES = ("cloudflare", "container")
-UPSTREAM_MANIFEST_URL = "https://raw.githubusercontent.com/doesntdev/build-my-app/refs/heads/main/MANIFEST.json"
+UPSTREAM_RELEASE_URL = "https://api.github.com/repos/doesntdev/build-my-app/releases/latest"
 # Only this trusted local program is executed, never downloaded instructions.
 # The parent probe enforces a total deadline, including DNS and response reads.
 _UPDATE_FETCH_CODE = """
@@ -136,9 +136,9 @@ def _unique_metadata(pairs):
 
 
 def check_updates(root=ROOT, runner=probe):
-    """Compare installed release metadata with canonical main; never apply or cache."""
+    """Compare installed release metadata with the latest stable GitHub release; never apply or cache."""
     result = {"skill": NAME, "status": "unavailable", "local_version": None,
-              "upstream_version": None, "upstream_url": UPSTREAM_MANIFEST_URL,
+              "upstream_version": None, "upstream_url": UPSTREAM_RELEASE_URL,
               "scope": "release_version_metadata_only", "read_only": True,
               "update_applied": False, "reason": None,
               "notice": "Update check unavailable; continue the current skill without updating."}
@@ -153,7 +153,7 @@ def check_updates(root=ROOT, runner=probe):
         result["reason"] = "invalid_local_metadata"
         return result
     status, body = runner([sys.executable, "-I", "-B", "-c", _UPDATE_FETCH_CODE,
-                           UPSTREAM_MANIFEST_URL], timeout=5)
+                           UPSTREAM_RELEASE_URL], timeout=5)
     if status != "ok":
         result["reason"] = "timeout" if status == "timeout" else "fetch_failed"
         return result
@@ -161,17 +161,22 @@ def check_updates(root=ROOT, runner=probe):
         if not isinstance(body, str) or len(body.encode("utf-8")) > 16384:
             raise ValueError("Invalid metadata size/type")
         upstream = json.loads(body, object_pairs_hook=_unique_metadata)
-        if not isinstance(upstream, dict) or upstream.get("name") != NAME:
+        if not isinstance(upstream, dict) or upstream.get("draft") is not False or upstream.get("prerelease") is not False:
+            raise ValueError("Not a published stable release")
+        tag = upstream.get("tag_name")
+        if not isinstance(tag, str) or not tag.startswith("v"):
+            raise ValueError("Invalid release tag")
+        upstream_version = _release_tuple(tag[1:])
+        if upstream.get("html_url") != "https://github.com/doesntdev/build-my-app/releases/tag/" + tag:
             raise ValueError("Unexpected upstream skill identity")
-        upstream_version = _release_tuple(upstream.get("version"))
     except (ValueError, TypeError, UnicodeError, RecursionError):
         result["reason"] = "invalid_upstream_metadata"
         return result
-    result["upstream_version"] = upstream["version"]
+    result["upstream_version"] = tag[1:]
     result["notice"] = None
     if upstream_version > local_version:
         result["status"] = "update_available"
-        result["notice"] = ("A newer Build My App version is available: " + upstream["version"]
+        result["notice"] = ("A newer Build My App version is available: " + tag[1:]
                             + ". User approval is required to review and apply it; nothing was changed.")
     else:
         result["status"] = "up_to_date" if upstream_version == local_version else "local_ahead"
@@ -221,6 +226,8 @@ def doctor(stage="local", runner=probe, system=None, profile="cloudflare"):
         next_action = "Inspect missing prerequisites and podman machine list; obtain approval before initializing/starting a machine."
     else:
         next_action = "Resolve missing/unready prerequisites; verify rootless Podman before container work."
+    if stage == "publish":
+        next_action += " Check the reviewed candidate with scripts/preflight.py; this is not a release gate."
     return {"stage": stage, "profile": profile, "system": system, "ready": ready,
             "scope": "prerequisites_only", "checks": checks,
             "provider_authentication": "not_tested", "application_health": "not_tested",
@@ -236,7 +243,7 @@ def package_path(relative):
         raise ValueError("Unsafe package path")
     reserved = {"con", "prn", "aux", "nul", *("com" + str(n) for n in range(1, 10)),
                 *("lpt" + str(n) for n in range(1, 10))}
-    private_dirs = {".git", "__pycache__", ".venv", "node_modules", "dist", ".wrangler", ".local-first",
+    private_dirs = {".git", "__pycache__", ".venv", "node_modules", "dist", ".wrangler", ".local-first", ".local",
                     ".build-my-app", ".codex", ".claude", ".cursor", ".hermes"}
     for part in path.parts:
         lower = part.lower()
@@ -269,7 +276,7 @@ def safe_file(root, relative):
 def package_files(root=ROOT):
     root = Path(root).absolute()
     manifest_file = safe_file(root, "MANIFEST.json")
-    manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
+    manifest = json.loads(manifest_file.read_text(encoding="utf-8"), object_pairs_hook=_unique_metadata)
     if not isinstance(manifest, dict) or manifest.get("name") != NAME:
         raise ValueError("Invalid package identity")
     version = manifest.get("version")
@@ -290,7 +297,7 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def install(destination, apply=False, root=ROOT):
+def install(destination, apply=False, root=ROOT, *, full=False):
     """Explicit-destination, no-overwrite installation; dry-run unless requested."""
     manifest, files = package_files(root)
     raw = Path(destination).expanduser().absolute()
@@ -304,8 +311,20 @@ def install(destination, apply=False, root=ROOT):
     source_root = Path(root).resolve()
     if target.is_relative_to(source_root) or source_root.is_relative_to(target):
         raise ValueError("Source and destination must be disjoint")
+    if full and manifest.get("distribution") == "runtime":
+        raise ValueError("Full source requires a source checkout")
+    if not full:
+        keep = {"SKILL.md", "MANIFEST.json", "LICENSE", "NOTICE.md", "README.md", "SECURITY.md"}
+        files = {p: source for p, source in files.items()
+                 if p in keep or p.startswith(("references/", "scripts/", "templates/", "examples/"))}
+        if not keep.issubset(files):
+            raise ValueError("Incomplete runtime package")
+        manifest = {**manifest, "distribution": "runtime", "files": sorted(files)}
     payloads = {relative: path.read_bytes() for relative, path in files.items()}
+    if not full:
+        payloads["MANIFEST.json"] = (json.dumps(manifest, indent=2) + "\n").encode("utf-8")
     result = {"status": "dry_run", "destination": str(target), "files": len(files),
+              "distribution": "source" if full else "runtime",
               "version": manifest["version"]}
     if target.exists():
         for path in target.rglob("*"):
@@ -360,6 +379,7 @@ def main(argv=None):
     copy = commands.add_parser("install", help="Copy allowlisted skill files only with --apply")
     copy.add_argument("--destination", required=True)
     copy.add_argument("--apply", action="store_true")
+    copy.add_argument("--full", action="store_true", help="Include the source package and its tests")
     args = parser.parse_args(argv)
     try:
         if args.command == "check-updates":
@@ -372,7 +392,7 @@ def main(argv=None):
             report = doctor(args.stage, profile=args.profile)
             print(json.dumps(report, indent=2))
             return 0 if report["ready"] else 1
-        print(json.dumps(install(args.destination, args.apply), indent=2))
+        print(json.dumps(install(args.destination, args.apply, full=args.full), indent=2))
         return 0
     except (ValueError, OSError) as error:
         print("Error: " + str(error), file=sys.stderr)
