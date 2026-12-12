@@ -1,5 +1,43 @@
 # Build My App — validation record
 
+## 0.3.2 — free launch, local first
+
+Local qualification on 2026-12-12, Linux. This section supersedes earlier release
+claims for the current package. No production account was used for application tests.
+
+| Check | Result |
+| --- | --- |
+| Package | `python -B scripts/verify.py` passed. `python -B -m unittest discover -s tests -q` passed 125 tests on Python 3.14 and 3.13. |
+| Installation | Default runtime validated without repository automation, audit history or Python tests. Full install preserved the source files. Dry-run, repeat install and refusal to overwrite differing content covered. |
+| Cost and preflight | The sample held at 6 million reads/day. Tests exercised the reduced query case, other usage, stale or incomplete evidence, payment limits, wrong target/revision, dirty checkout and team staging. Neither tool verifies live entitlements. |
+| Prerequisites | Local and publish diagnostics found Git and Node; global Wrangler absent. Used the project-pinned CLI instead. |
+| Static example | Chrome at 320px: keyboard disclosure and width check passed. Wrangler dry run packaged the public asset with no bindings. |
+| Shared example | Node 26.15.0, Wrangler 4.173.1, Chrome 159. Local install from the lockfile with lifecycle scripts disabled, generated types, type-check, Vite build, local D1 migration and Worker bundle dry run passed. `npm run dev` served six dishes. npm audit reported zero known vulnerabilities at check time. |
+| Browser flow | Two isolated contexts at 320px and 1280px: one winner and one conflict, other-user and wrong-origin denial, input limits, persisted claim after restart, owner cancellation and stale retry. An earlier CLI shutdown produced an esbuild watcher error; the final harness uses Wrangler’s pinned programmatic teardown and passed repeat runs. |
+
+### Agent behavior, not a guarantee
+
+[Reproduction and prompts](tests/evaluations/README.md). In five fresh unguided
+Codex CLI sessions, all suggested logging team work locally for later reconciliation.
+With the entrypoint, free-launch and solo guides in context, all five identified
+`spec.md` and `work.md`, held the over-quota launch, and limited blocked team work
+to discovery. Both groups caught the 6 million reads. This checks decisions, not
+client skill discovery, a timing benchmark or statistical reliability.
+
+In a separate offline exercise a fresh agent read the installed candidate and
+adapted the potluck starter to “Garden supper” from an empty app folder. It made
+local spec and work records without a hosted account. Its sandbox blocked loopback
+at type generation. A fresh resume correctly retained that limitation without
+publishing. On a loopback-capable host, the adapted app’s own `npm test` then
+passed, including the title, six items, single apple pie and two-browser flow.
+The exercise preceded the starter’s test-only teardown refinement.
+
+**Not qualified:** live account or billing checks, public app deployment, hosted
+cleanup, real email, external identity integrations, all client/OS combinations,
+or production abuse resistance. No real provider operations are required to run
+the local example. The release lookup can legitimately report `unavailable`
+before a stable release exists. Tests cover its response handling offline.
+
 ## 0.3.1 — read-only upstream version notices
 
 Qualification performed on 2026-11-09 on `work/read-only-update-check`.

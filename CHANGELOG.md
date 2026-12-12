@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.2 — Free launch, local first
+
+- Start a solo app with a local spec, work record and review. Existing projects
+  keep their selected tracker, governance and release protections.
+- Check $0 hosting separately from no-card requirements. Model Worker/D1 usage,
+  spot metered extensions and verify declared evidence against a clean app revision.
+- Try a static invitation or a TypeScript/React signup board with real local D1,
+  browser contention, denial and restart tests. Add UI and identity guidance.
+- Default installs now omit maintainer files. Use `--full` from source to include
+  tests and packaging history. Update notices follow published stable releases.
+- Upgrade deliberately: back up customized installs and schema-1/2/3 state, retain
+  actual approvals and delivery rules, then reconcile the schema-4 fields.
+
 ## 0.3.1
 
 - Check the canonical upstream main version once per skill invocation and notify when a newer release exists; never apply updates automatically or block normal work on an unavailable check.

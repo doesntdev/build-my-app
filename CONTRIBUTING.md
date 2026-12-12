@@ -6,7 +6,7 @@ sources; never hardcode personal accounts, private URLs, machine paths or secret
 Preserve MIT attribution. Changes to endpoint/auth/authority policy need careful
 review, not only a text-match test.
 
-The dev/staging/main policy taught by the skill governs application delivery.
+The dev/staging/main policy governs the team lane, not every new solo app.
 Editing/publishing this instruction package does not itself adopt that branch
 policy in this repository, create integration branches/resources or change native
 rules. Package publication follows the owner's actual scope and repository controls.
@@ -31,10 +31,16 @@ for the container extension. It does not install or verify project-local Wrangle
 The MCP generator now defaults to Cloudflare; preserve full explicit-provider
 and security-policy coverage when testing its narrower default.
 
-Validate a manifest-only installation when the developer checkout contains local
-graphs or other non-distributable files. The strict validator correctly refuses
+Validate a manifest-only installation with `install --full` in a separate folder
+named `build-my-app` when the developer checkout contains local graphs or other
+non-distributable files. The default runtime has no source test suite. The strict validator correctly refuses
 unallowlisted source-tree extras; do not weaken it or delete useful local state to
-manufacture PASS. Run the installed package's validator and complete offline suite.
+manufacture PASS. Run the complete offline suite in full source. Separately run
+`python -B scripts/verify.py` from the default runtime installation. Test the
+example from a **copy** of its directory as described in
+[the starter guide](examples/worker-d1/README.md), not inside the distribution.
+Exercise [the cold scenarios](tests/evaluations/README.md) with and without the
+skill. No evaluation grants live publication or provider access.
 
 Run package checks locally. Existing workflow assets remain prior repository
 content, not a new hosted-CI requirement or evidence of this candidate's acceptance.
@@ -96,7 +102,11 @@ across entrypoint, manifest and changelog.
    up and upgraded deliberately, not overwritten by this installer.
 5. Publish only after the owner approves the actual public repo and release.
    Never infer source visibility from deployment visibility.
-6. Read back exactly the authorized remote refs/files and any requested tag/release
+6. Use a clean default install under `build-my-app/` as the ZIP root. Archive
+   only its manifest-listed files, publish a matching SHA-256 checksum and validate
+   the extracted copy. Keep the tag, published release, manifest and README aligned.
+   Update notices follow the latest published stable tag; no credentials or redirects.
+7. Read back exactly the authorized remote refs/files and any requested tag/release
    archive. Source publication, release creation and active-client installation are
    distinct operations; none follows automatically from local qualification.
 

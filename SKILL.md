@@ -4,7 +4,7 @@ description: Use when someone wants to explore, build, resume or launch a web ap
 license: MIT
 compatibility: A coding agent with file and shell tools. Python 3.11+ for optional helpers. Git and the chosen runtime; Node and project-local Wrangler for Cloudflare, rootless Podman only for container workloads. User-owned provider access for relevant remote operations.
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # Build My App

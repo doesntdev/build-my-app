@@ -1,6 +1,6 @@
 {
   "name": "build-my-app",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "format": "Agent Skills",
   "entrypoint": "SKILL.md",
   "license": "MIT",
@@ -73,6 +73,9 @@
     "templates/spec.md",
     "templates/usage.json",
     "templates/work.md",
+    "tests/evaluations/README.md",
+    "tests/evaluations/pressure.txt",
+    "tests/evaluations/solo.txt",
     "tests/scenarios.md",
     "tests/test_docs.py",
     "tests/test_launch.py",
