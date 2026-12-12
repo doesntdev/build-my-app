@@ -1,0 +1,18 @@
+{
+  "profile": "worker-d1",
+  "account": "",
+  "checked": null,
+  "verified_free": false,
+  "no_card": true,
+  "card_required": null,
+  "extras": [],
+  "calls_day": 2000,
+  "peak_cpu_us": 5000,
+  "other_calls_day": 0,
+  "reads_per_call": 3000,
+  "writes_per_call": 1,
+  "other_reads_day": 0,
+  "other_writes_day": 0,
+  "database_mb": 5,
+  "other_storage_mb": 0
+}
