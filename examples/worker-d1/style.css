@@ -1,0 +1,27 @@
+* { box-sizing: border-box }
+:root { --ink: #1e4134; --rust: #9d361f; --line: #c3c8ae; color: var(--ink); font: 1rem/1.45 system-ui, sans-serif }
+body { margin: 0; background-color: #f4efe0; background-image: linear-gradient(#b04b3420 50%, transparent 50%), linear-gradient(90deg,#b04b3420 50%, transparent 50%); background-size: 36px 36px }
+main { max-width: 42rem; padding: 1rem clamp(1rem,5vw,3rem) 2rem; background: #fffcf0; margin: clamp(.5rem,4vw,3rem) auto; border-block: 4px solid var(--ink) }
+header, .count, li { display: flex; justify-content: space-between; align-items: center; gap: .5rem }
+header, .count { flex-wrap: wrap }
+header { border-bottom: 1px solid var(--ink); padding-bottom: .75rem; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em }
+section { padding-block: 1.5rem; display: flow-root }
+svg { width: 21%; max-width: 7.5rem; float: right; margin-left: .6rem; color: var(--rust) }
+h1 { margin: 0; font: bold clamp(2rem,6.9vw,3.5rem)/1.05 Georgia, serif; letter-spacing: -.045em }
+p { margin: .6rem 0 0 }
+label, button { font-weight: 700 }
+input, button { min-height: 44px; font-size: 1rem; border-radius: .3rem }
+input { display: block; width: 100%; margin-block: .35rem; border: 1px solid var(--ink); padding: .6rem; background: white; color: inherit }
+small { display: block; font: .875rem/1.45 system-ui, sans-serif }
+button { cursor: pointer; color: white; background: var(--ink); padding: .5rem 1rem; border: 0; min-width: 5.5rem }
+button:hover { background: var(--rust); color: white }
+button[aria-disabled=true] { opacity: .65; cursor: wait }
+:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px }
+.refresh { background: transparent; text-decoration: underline; color: inherit; padding: .5rem }
+.cancel { background: var(--rust) }
+.count { margin-top: 1rem; border-bottom: 2px solid var(--ink) }
+[role=status]:not(:empty) { padding: .6rem; background: #ffedbc; font-weight: 600 }
+ul { list-style: none; margin: 0; padding: 0 }
+li { padding: .55rem 0; border-bottom: 1px solid var(--line); font: bold 1.25rem Georgia,serif; min-height: 4rem; overflow-wrap: anywhere }
+li span { font: 600 .95rem system-ui, sans-serif }
+@media (max-width: 43rem) { main { margin-inline: .5rem } }
